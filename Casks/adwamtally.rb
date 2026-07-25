@@ -7,7 +7,7 @@ cask "adwamtally" do
   desc "Menu-bar tally counter for dhikr (tasbih) counting"
   homepage "https://github.com/aminehmida/AdwamTally"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "AdwamTally.app"
 
