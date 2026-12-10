@@ -1,13 +1,3 @@
-# Homebrew formula TEMPLATE for roam. It installs the prebuilt release binary.
-#
-# This file is not used by Homebrew directly. The release workflow
-# (.github/workflows/release.yml) fills the @@...@@ placeholders and attaches
-# the result to the release as roam.rb; the tap (aminehmida/homebrew-tap)
-# copies it to Formula/roam.rb. See packaging/homebrew/README.md.
-#
-#   aminehmida/roam                        GitHub "<owner>/<repo>" of roam
-#   0.1.0                     release version without the "v" (0.1.0)
-#   @@SHA256_<TARGET>@@             sha256 of roam-<version>-<target>.tar.gz
 class Roam < Formula
   desc "Move folders between machines with their tool profiles and agent sessions"
   homepage "https://github.com/aminehmida/roam"
