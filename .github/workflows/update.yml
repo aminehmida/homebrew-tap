@@ -1,0 +1,42 @@
+name: Update roam
+
+# Copies roam.rb, the formula roam's release workflow fills in and attaches
+# to each release, from the newest release to Formula/roam.rb. Pulling it
+# here means the roam repository needs no token to push to this one.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-roam
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: copy the formula from the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(gh release list --repo aminehmida/roam --exclude-drafts --limit 1 \
+            --json tagName --jq '.[0].tagName')"
+          if [ -z "$tag" ]; then echo "no release yet"; exit 0; fi
+          gh release download "$tag" --repo aminehmida/roam --pattern roam.rb \
+            --output Formula/roam.rb --clobber
+          ruby -c Formula/roam.rb
+          if git diff --quiet -- Formula/roam.rb && git ls-files --error-unmatch Formula/roam.rb >/dev/null 2>&1; then
+            echo "Formula/roam.rb is already at $tag"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/roam.rb
+          git commit -m "roam ${tag#v}"
+          git push
